@@ -3,7 +3,7 @@ import { AssemblyAI } from 'assemblyai';
 
 // Create an instance of the Express application
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 10000;
 
 // Use middleware to parse JSON request bodies
 app.use(express.json());
