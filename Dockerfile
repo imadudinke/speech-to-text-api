@@ -1,5 +1,5 @@
-# Use Node.js 18 Alpine for smaller image size
-FROM node:18-alpine
+# Use Node.js 20 Alpine for compatibility with dependencies
+FROM node:20-alpine
 
 # Set working directory
 WORKDIR /app
@@ -7,8 +7,14 @@ WORKDIR /app
 # Copy package files for dependency installation
 COPY package*.json ./
 
-# Install only production dependencies
-RUN npm ci --only=production && npm cache clean --force
+# Install build dependencies and production dependencies
+RUN apk add --no-cache --virtual .build-deps \
+    python3 \
+    make \
+    g++ \
+    && npm ci --only=production \
+    && npm cache clean --force \
+    && apk del .build-deps
 
 # Copy application source code
 COPY . .
